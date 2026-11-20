@@ -1,16 +1,13 @@
-# Controle de Gastos Pessoais — V2.0
+# Controle de Gastos Pessoais
 
 Projeto desenvolvido em Python com o objetivo de praticar conceitos fundamentais de programação através da criação de uma aplicação simples para registro e análise de gastos pessoais.
 
-A V2 representa uma evolução da primeira versão, adicionando validações de entrada e novas funcionalidades para análise dos dados registrados.
+O projeto registra gastos, mantém os dados em CSV e sincroniza os registros com uma planilha do Google Sheets.
 
-## Funcionalidades da V2
+## Funcionalidades atuais
 
 * Cadastro de múltiplos gastos;
-* Validação de categoria;
-* Validação de descrição;
-* Validação de valores numéricos;
-* Impedimento de valores menores ou iguais a zero;
+* Validação dos campos e dos valores;
 * Cálculo do total de gastos;
 * Identificação do menor gasto;
 * Identificação do maior gasto;
@@ -19,7 +16,8 @@ A V2 representa uma evolução da primeira versão, adicionando validações de 
 * Definição de orçamento mensal;
 * Cálculo do saldo restante;
 * Identificação de orçamento excedido;
-* Tratamento para situações em que nenhum registro é realizado.
+* Salvamento cumulativo dos registros em `registros.csv`;
+* Preparação e sincronização dos dados com uma planilha Google.
 
 ## Conceitos praticados
 
@@ -45,7 +43,7 @@ O usuário pode iniciar o cadastro de gastos e informar:
 2. Valor;
 3. Descrição.
 
-Os dados são armazenados durante a execução do programa e posteriormente utilizados para gerar análises.
+Os dados informados são adicionados ao CSV e enviados à planilha após o cadastro.
 
 O sistema apresenta informações como:
 
@@ -56,7 +54,9 @@ O sistema apresenta informações como:
 * Total por categoria;
 * Situação em relação ao orçamento mensal.
 
-Caso nenhum registro seja realizado, o programa identifica essa situação e não executa as análises.
+Caso nenhum registro seja realizado, o programa mantém o CSV e a planilha sem alterações.
+
+Para iniciar o fluxo, execute `python conection.py`. O arquivo `credentials.json` deve estar configurado localmente e a planilha compartilhada com a conta de serviço.
 
 ## Exemplo de funcionamento
 
@@ -89,9 +89,9 @@ Total por gastos: {
 }
 ```
 
-## V1 → V2
+## Evolução do projeto
 
-A evolução desta versão foi baseada principalmente em **validação e análise dos dados**.
+A evolução do projeto inclui validação, análise, persistência em CSV e sincronização com planilha.
 
 **V1**
 
@@ -99,32 +99,25 @@ A evolução desta versão foi baseada principalmente em **validação e anális
 * Cálculo do total;
 * Maior e menor gasto.
 
-**V2**
+**Versão atual**
 
 * Validação das entradas;
 * Média dos gastos;
 * Total por categoria;
 * Orçamento mensal;
 * Saldo restante;
-* Tratamento de diferentes situações de entrada.
+* Persistência em CSV e sincronização com Google Sheets.
 
-## Próxima versão — V3.0
+## Próximas melhorias
 
-A próxima etapa será trabalhar com **persistência dos dados utilizando arquivos CSV**.
-
-Atualmente, os registros ficam armazenados apenas durante a execução do programa. Na V3, o objetivo será permitir que os dados sejam mantidos e reutilizados posteriormente.
+Como o projeto já persiste os dados em CSV e sincroniza com o Sheets, as próximas etapas podem ampliar o gerenciamento dos registros existentes.
 
 Entre as funcionalidades planejadas estão:
 
-* Salvar os gastos em CSV;
-* Carregar registros existentes ao iniciar o programa;
-* Adicionar novos registros aos dados já salvos;
 * Editar registros;
 * Excluir registros;
 * Consultar registros armazenados;
-* Continuar utilizando as análises desenvolvidas na V2.
-
-Com essa evolução, o projeto passará de uma aplicação que trabalha apenas com dados temporários para uma aplicação capaz de **armazenar e gerenciar dados ao longo do tempo**.
+* Aprimorar a preparação dos dados para análise e dashboard.
 
 ## Objetivo do projeto
 
@@ -132,6 +125,4 @@ Este projeto faz parte da minha jornada de aprendizado em Python e tem como obje
 
 A proposta é evoluir o projeto progressivamente, utilizando cada nova versão para aplicar novos conhecimentos e aumentar a complexidade da aplicação.
 
-**V1 → Registro**
-**V2 → Validação e análise**
-**V3 → Persistência e gerenciamento dos dados**
+**Registro → Validação e análise → Persistência e sincronização**
