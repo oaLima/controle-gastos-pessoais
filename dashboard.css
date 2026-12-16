@@ -1,0 +1,321 @@
+html,
+body,
+[class*="css"] {
+    font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+.stApp {
+    background: var(--app-bg);
+    color: var(--foreground);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stMain"] {
+    background: var(--app-bg);
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1540px;
+    padding: 2.5rem 3rem 4rem;
+}
+
+[data-testid="stSidebar"] {
+    background: var(--sidebar-bg);
+    border-right: 1px solid rgba(255, 255, 255, .06);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1.5rem 1rem;
+}
+
+[data-testid="stSidebar"] h1 {
+    align-items: center;
+    display: flex;
+    color: var(--sidebar-fg);
+    font-size: 1.12rem;
+    font-weight: 750;
+    letter-spacing: -.025em;
+    min-height: 2.6rem;
+    padding: .3rem .45rem;
+}
+
+[data-testid="stSidebar"] h1::before {
+    align-items: center;
+    background: linear-gradient(145deg, #5b8df0, #315bc3);
+    border-radius: 10px;
+    box-shadow: 0 5px 12px rgba(71, 120, 230, .24);
+    color: #ffffff;
+    content: "CF";
+    display: inline-flex;
+    flex: 0 0 2.15rem;
+    font-size: .72rem;
+    font-weight: 800;
+    height: 2.15rem;
+    justify-content: center;
+    letter-spacing: -.04em;
+    margin-right: .7rem;
+}
+
+[data-testid="stSidebar"] h4 {
+    color: var(--sidebar-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    padding: 1.1rem .6rem .3rem;
+    text-transform: uppercase;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 9px;
+    color: var(--sidebar-muted);
+    margin: .12rem 0;
+    padding: .62rem .7rem;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(255, 255, 255, .06);
+    color: var(--sidebar-fg);
+    transform: translateX(2px);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: rgba(71, 120, 230, .2);
+    color: #ffffff;
+    font-weight: 650;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+    display: none;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] button {
+    align-items: center;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 10px;
+    color: var(--sidebar-fg);
+    display: flex;
+    font-size: 1.15rem;
+    height: 2.6rem;
+    justify-content: center;
+    min-height: 2.6rem;
+    padding: 0;
+    width: 2.6rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .22);
+    color: #ffffff;
+}
+
+h1, h2, h3, h4, p, label {
+    color: var(--foreground);
+}
+
+.page-heading {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.6rem;
+    padding: .25rem 0 1.45rem;
+}
+
+.page-eyebrow {
+    color: var(--accent);
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+    margin-bottom: .5rem;
+}
+
+.page-heading h1 {
+    color: var(--foreground);
+    font-size: clamp(1.8rem, 3vw, 2.25rem);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    line-height: 1.15;
+    margin: 0 0 .45rem;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.filter-note {
+    align-items: center;
+    color: var(--muted);
+    display: flex;
+    font-size: .82rem;
+    height: 100%;
+    min-height: 4.25rem;
+    padding: 0 .75rem;
+}
+
+h2,
+h3 {
+    font-weight: 680;
+    letter-spacing: -.025em;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.55;
+}
+
+[data-testid="stSubheader"] {
+    margin-top: 1.5rem;
+}
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
+    min-height: 112px;
+    padding: 1.15rem 1.25rem;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: rgba(71, 120, 230, .34);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .075);
+    transform: translateY(-2px);
+}
+
+[data-testid="stMetricLabel"] p {
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--foreground);
+    font-size: 1.6rem;
+    font-weight: 720;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .025);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    padding: .85rem 1rem .6rem;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background: var(--input-bg);
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--foreground);
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stDateInput"] input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(71, 120, 230, .15);
+}
+
+[data-testid="stButton"] button,
+[data-testid="stFormSubmitButton"] button {
+    border-radius: 9px;
+    font-weight: 650;
+    min-height: 2.65rem;
+    transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+[data-testid="stFormSubmitButton"] button[kind="primary"],
+[data-testid="stButton"] button[kind="primary"] {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+[data-testid="stFormSubmitButton"] button[kind="primary"]:hover,
+[data-testid="stButton"] button[kind="primary"]:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 5px 14px rgba(71, 120, 230, .2);
+    transform: translateY(-1px);
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-testid="stPlotlyChart"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, .035);
+    padding: .65rem .65rem .2rem;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 11px;
+}
+
+[data-testid="stDownloadButton"] button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+}
+
+[data-testid="stDownloadButton"] button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+hr {
+    border-color: var(--border);
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 800px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.4rem 1rem 2rem;
+    }
+
+    [data-testid="stMetric"] {
+        min-height: 96px;
+        padding: .95rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.35rem;
+    }
+
+    .page-heading {
+        margin-bottom: 1.1rem;
+    }
+
+    .filter-note {
+        min-height: auto;
+        padding: .35rem 0 .6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,128 +1,77 @@
-# Controle de Gastos Pessoais
+# Controle Financeiro Pessoal
 
-Projeto desenvolvido em Python com o objetivo de praticar conceitos fundamentais de programação através da criação de uma aplicação simples para registro e análise de gastos pessoais.
+Aplicação local para registrar gastos, acompanhar valores guardados e visualizar metas financeiras. O projeto combina um fluxo de cadastro pelo terminal com um dashboard interativo feito em Streamlit.
 
-O projeto registra gastos, mantém os dados em CSV e sincroniza os registros com uma planilha do Google Sheets.
+## Funcionalidades
 
-## Funcionalidades atuais
+- Cadastro de gastos com data, categoria, valor e descrição;
+- Validação para aceitar somente datas existentes, de hoje ou anteriores;
+- Identificador único compartilhado entre gastos, metas e aportes;
+- Dashboard com visão geral, filtros e histórico pesquisável;
+- Indicadores de gastos e valores guardados;
+- Gráficos de distribuição por categoria, maiores gastos e evolução financeira;
+- Criação de limites mensais de gastos e objetivos de poupança;
+- Registro de aportes vinculados a objetivos;
+- Navegação lateral e temas claro e escuro;
+- Dados persistidos localmente em um único arquivo CSV.
 
-* Cadastro de múltiplos gastos;
-* Validação dos campos e dos valores;
-* Cálculo do total de gastos;
-* Identificação do menor gasto;
-* Identificação do maior gasto;
-* Cálculo da média dos gastos;
-* Cálculo do total gasto por categoria;
-* Definição de orçamento mensal;
-* Cálculo do saldo restante;
-* Identificação de orçamento excedido;
-* Salvamento cumulativo dos registros em `registros.csv`;
-* Preparação e sincronização dos dados com uma planilha Google.
+## Tecnologias
 
-## Conceitos praticados
+- Python
+- Streamlit
+- Pandas
+- Plotly
+- CSS
 
-Durante o desenvolvimento da V2, foram utilizados e reforçados conceitos como:
+## Executar localmente
 
-* Variáveis;
-* Listas;
-* Tuplas;
-* Dicionários;
-* Estruturas `if/elif/else`;
-* Estruturas `for` e `while`;
-* `try/except` para tratamento de erros;
-* Validação de entradas;
-* Manipulação e análise de dados;
-* Operações matemáticas;
-* Organização do fluxo de execução.
+Requer Python 3.10 ou superior. No terminal, na pasta do projeto:
 
-## Como funciona
-
-O usuário pode iniciar o cadastro de gastos e informar:
-
-1. Categoria;
-2. Valor;
-3. Descrição.
-
-Os dados informados são adicionados ao CSV e enviados à planilha após o cadastro.
-
-O sistema apresenta informações como:
-
-* Total gasto;
-* Maior gasto;
-* Menor gasto;
-* Média dos gastos;
-* Total por categoria;
-* Situação em relação ao orçamento mensal.
-
-Caso nenhum registro seja realizado, o programa mantém o CSV e a planilha sem alterações.
-
-Para iniciar o fluxo, execute `python conection.py`. O arquivo `credentials.json` deve estar configurado localmente e a planilha compartilhada com a conta de serviço.
-
-## Exemplo de funcionamento
-
-```text
-Gostaria de iniciar seus registros? (s/n): s
-
-Categoria: Alimentação
-Qual foi o valor: 45.90
-Descrição: Almoço
-
-Gostaria de adicionar um novo registro? (s/n): s
-
-Categoria: Transporte
-Qual foi o valor: 20
-Descrição: Uber
-
-Gostaria de adicionar um novo registro? (s/n): n
-
-Gastos totais: 65.90
-
-Qual seu orçamento mensal?: 500
-
-Saldo restante: 434.10
-Valor minimo é: 20.0
-Valor maior é: 45.9
-Media de gastos 32.95
-Total por gastos: {
-    'Alimentação': 45.9,
-    'Transporte': 20.0
-}
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-## Evolução do projeto
+Inicie o dashboard:
 
-A evolução do projeto inclui validação, análise, persistência em CSV e sincronização com planilha.
+```powershell
+python -m streamlit run dashboard.py
+```
 
-**V1**
+Para registrar gastos pelo terminal:
 
-* Registro básico de gastos;
-* Cálculo do total;
-* Maior e menor gasto.
+```powershell
+python conection.py
+```
 
-**Versão atual**
+O arquivo `dados_financeiros.csv` é criado automaticamente na primeira execução, se ainda não existir. O projeto inclui registros de demonstração nesse arquivo.
 
-* Validação das entradas;
-* Média dos gastos;
-* Total por categoria;
-* Orçamento mensal;
-* Saldo restante;
-* Persistência em CSV e sincronização com Google Sheets.
+## Armazenamento
+
+Os registros são mantidos em `dados_financeiros.csv`. A coluna `tipo` diferencia gastos, limites de gastos, metas de poupança e aportes. Cada linha tem um ID único; os aportes também guardam o ID da meta de poupança associada.
+
+Este projeto é uma demonstração local: não se conecta a bancos ou ao Google Sheets, não tem autenticação nem sincronização entre usuários. A diferença entre o total guardado e o total gasto é apenas uma comparação dos lançamentos registrados, não um saldo bancário; receitas ainda não são controladas.
+
+## Estrutura principal
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `dashboard.py` | Interface Streamlit, gráficos, filtros e formulários |
+| `dashboard.css` | Estilos visuais responsivos e temas do dashboard |
+| `finance_storage.py` | Leitura, validação e gravação do CSV |
+| `main.py` | Coleta e validação de gastos pelo terminal |
+| `conection.py` | Coordena cadastro pelo terminal e persistência |
+| `dados_financeiros.csv` | Dados locais de demonstração e registros do usuário |
 
 ## Próximas melhorias
 
-Como o projeto já persiste os dados em CSV e sincroniza com o Sheets, as próximas etapas podem ampliar o gerenciamento dos registros existentes.
+- Editar e excluir gastos e aportes;
+- Adicionar controle de receitas;
+- Incluir testes automatizados;
+- Avaliar banco de dados e autenticação para suportar múltiplos usuários;
+- Publicar o dashboard em um serviço de hospedagem.
 
-Entre as funcionalidades planejadas estão:
+## Objetivo
 
-* Editar registros;
-* Excluir registros;
-* Consultar registros armazenados;
-* Aprimorar a preparação dos dados para análise e dashboard.
-
-## Objetivo do projeto
-
-Este projeto faz parte da minha jornada de aprendizado em Python e tem como objetivo transformar conceitos estudados em aplicações práticas.
-
-A proposta é evoluir o projeto progressivamente, utilizando cada nova versão para aplicar novos conhecimentos e aumentar a complexidade da aplicação.
-
-**Registro → Validação e análise → Persistência e sincronização**
+Projeto de portfólio para praticar Python, validação de dados, persistência em CSV, visualização de informações e desenvolvimento de interfaces com Streamlit.

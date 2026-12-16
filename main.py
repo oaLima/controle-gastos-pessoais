@@ -1,4 +1,6 @@
 import math
+from datetime import date, datetime
+
 
 # Coleta e valida os gastos informados pelo usuário.
 def registrar_gastos():
@@ -24,6 +26,22 @@ def registrar_gastos():
         return gastos
 
     while True:
+
+        # Aceita a data no formato DDMMAAAA e repete até ser válida.
+        while True:
+            texto_data = input("Insira a data (ddmmaaaa): ").strip()
+            try:
+                if len(texto_data) != 8 or not texto_data.isdigit():
+                    raise ValueError
+                data = datetime.strptime(texto_data, "%d%m%Y").date()
+                if data > date.today():
+                    print("A data do gasto não pode ser futura.")
+                    continue
+                break
+            except ValueError:
+                print("Data inválida. Digite uma data existente no formato DDMMAAAA.")
+
+
         while True:
             categoria = input("Categoria: ").strip()
             if categoria:
@@ -47,7 +65,7 @@ def registrar_gastos():
                 break
             print("Favor não deixe esse campo vazio")
     
-        gasto = categoria, valor, descricao
+        gasto = data, categoria, valor, descricao
     
         gastos.append(gasto)
 
@@ -65,7 +83,7 @@ def registrar_gastos():
         
     # Calcula e exibe o resumo dos gastos cadastrados.
     if gastos:
-        for categoria, valor, descricao in gastos:
+        for data, categoria, valor, descricao in gastos:
             total += valor
             print(categoria, valor, descricao)
 
@@ -82,9 +100,8 @@ def registrar_gastos():
 
         saldo = orcamento - total
 
-        for categoria, valor, descricao in gastos:
-            if valor < minimo:
-                minimo = valor
+        for data, categoria, valor, descricao in gastos:
+            minimo = min(minimo, valor)
 
             if maior is None or valor > maior:
                 maior = valor
@@ -92,7 +109,7 @@ def registrar_gastos():
         media = total/len(gastos)
 
         totais = {}
-        for categoria, valor, descricao in gastos:
+        for data, categoria, valor, descricao in gastos:
             totais[categoria] = totais.get(categoria, 0.0) + valor
 
 
