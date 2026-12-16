@@ -64,14 +64,6 @@ Este projeto é uma demonstração local: não se conecta a bancos ou ao Google 
 | `conection.py` | Coordena cadastro pelo terminal e persistência |
 | `dados_financeiros.csv` | Dados locais de demonstração e registros do usuário |
 
-## Próximas melhorias
-
-- Editar e excluir gastos e aportes;
-- Adicionar controle de receitas;
-- Incluir testes automatizados;
-- Avaliar banco de dados e autenticação para suportar múltiplos usuários;
-- Publicar o dashboard em um serviço de hospedagem.
-
 ## Objetivo
 
 Projeto de portfólio para praticar Python, validação de dados, persistência em CSV, visualização de informações e desenvolvimento de interfaces com Streamlit.
